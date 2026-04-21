@@ -8,7 +8,7 @@ Live Demo: https://ecommerce-dashboard-indol-nu.vercel.app/
 - Search and filter orders
 - Add new products to product list
 - Search products
-- Clean and responsive dashboard UI
+- Clean and responsive dashboard UI 
 
 ## Tech Stack
 - React JS
