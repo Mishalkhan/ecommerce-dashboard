@@ -12,7 +12,7 @@ const Table = ({ data, setData }) => {
           <tr className="text-gray-500 text-sm border-b">
             <th className="pb-3 whitespace-nowrap px-2">Order ID</th>
             <th className="pb-3 whitespace-nowrap px-2">Customer</th>
-            <th className="pb-3 whitespace-nowrap px-2 hidden sm:table-cell">Product</th>
+            <th className="pb-3 whitespace-nowrap px-2 hidden sm:table-cell">Items</th>
             <th className="pb-3 whitespace-nowrap px-2">Price</th>
             <th className="pb-3 whitespace-nowrap px-2">Status</th>
           </tr>
@@ -31,9 +31,9 @@ const Table = ({ data, setData }) => {
               key={index}
               className="border-b hover:bg-gray-50 transition duration-200 cursor-pointer"
             >
-              <td className="py-3 font-medium text-center">{item.id}</td>
+              <td className="py-3 font-medium px-3">{item.id}</td>
               <td className="py-3 px-2">{item.customer}</td>
-              <td className="px-2 hidden sm:table-cell">{item.product}</td>
+              <td className="px-2 hidden sm:table-cell">{item.items}</td>
               <td className="px-2">{item.price}</td>
               <td>
                 <Badge
