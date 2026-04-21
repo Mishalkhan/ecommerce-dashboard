@@ -4,17 +4,17 @@ import toast from "react-hot-toast";
 
 const Table = ({ data, setData }) => {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-left">
+    <div className="w-full overflow-x-auto">
+      <table className="w-full text-left table-auto">
         
         {/* Header */}
         <thead>
           <tr className="text-gray-500 text-sm border-b">
-            <th className="pb-3">Order ID</th>
-            <th className="pb-3">Customer</th>
-            <th className="pb-3">Product</th>
-            <th className="pb-3">Price</th>
-            <th className="pb-3">Status</th>
+            <th className="pb-3 whitespace-nowrap px-2">Order ID</th>
+            <th className="pb-3 whitespace-nowrap px-2">Customer</th>
+            <th className="pb-3 whitespace-nowrap px-2 hidden sm:table-cell">Product</th>
+            <th className="pb-3 whitespace-nowrap px-2">Price</th>
+            <th className="pb-3 whitespace-nowrap px-2">Status</th>
           </tr>
         </thead>
 
@@ -31,10 +31,10 @@ const Table = ({ data, setData }) => {
               key={index}
               className="border-b hover:bg-gray-50 transition duration-200 cursor-pointer"
             >
-              <td className="py-3 font-medium">{item.id}</td>
-              <td>{item.customer}</td>
-              <td>{item.product}</td>
-              <td>{item.price}</td>
+              <td className="py-3 font-medium text-center">{item.id}</td>
+              <td className="py-3 px-2">{item.customer}</td>
+              <td className="px-2 hidden sm:table-cell">{item.product}</td>
+              <td className="px-2">{item.price}</td>
               <td>
                 <Badge
                   status={item.status}

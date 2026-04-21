@@ -34,6 +34,27 @@ const Orders = () => {
     useEffect(() => {
     setCurrentPage(1);
     }, [filter, search]);
+    const getPageNumbers = () => {
+    const pages = [];
+
+    if (totalPages <= 4) {
+        for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+        pages.push(1);
+
+        if (currentPage > 2) pages.push("...");
+
+        if (currentPage !== 1 && currentPage !== totalPages) {
+        pages.push(currentPage);
+        }
+
+        if (currentPage < totalPages - 1) pages.push("...");
+
+        pages.push(totalPages);
+    }
+
+    return pages;
+    };
 
   return (
     <div className="p-6 bg-gray-100 min-h-screen space-y-6">
@@ -94,20 +115,28 @@ const Orders = () => {
         </button>
 
         {/* Page Numbers */}
-        <div className="flex gap-2">
-            {[...Array(totalPages)].map((_, index) => (
+        <div className="flex gap-2 overflow-x-auto max-w-[200px] sm:max-w-full">
+
+        {getPageNumbers().map((page, index) =>
+            page === "..." ? (
+            <span key={index} className="px-2 text-gray-400">
+                ...
+            </span>
+            ) : (
             <button
                 key={index}
-                onClick={() => handlePageChange(index + 1)}
-                className={`px-3 py-1 rounded transition duration-200 hover:scale-105 cursor-pointer ${
-                currentPage === index + 1
-                    ? "bg-blue-600 text-white hover:bg-blue-700 transition duration-200"
-                    : "bg-gray-100 hover:bg-gray-200 transition"
+                onClick={() => handlePageChange(page)}
+                className={`px-3 py-1 rounded text-sm ${
+                currentPage === page
+                    ? "bg-blue-600 text-white"
+                    : "bg-gray-100"
                 }`}
             >
-                {index + 1}
+                {page}
             </button>
-            ))}
+            )
+        )}
+
         </div>
 
         {/* Next */}
